@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "trip": {
+    "name": "Tokyo spring week",
+    "max_packed_weight_g": 6000,
+    "max_packed_volume_ml": 12500,
+    "laundry_after_days": [4],
+    "days": [
+      {
+        "day": 1,
+        "label": "Arrival and neighbourhood walk",
+        "needs": [
+          {"role": "top", "requires": ["city", "mild"]},
+          {"role": "bottom", "requires": ["city"]},
+          {"role": "shoes", "requires": ["city"]}
+        ]
+      },
+      {
+        "day": 2,
+        "label": "Windy museum day",
+        "needs": [
+          {"role": "top", "requires": ["city", "mild"]},
+          {"role": "bottom", "requires": ["city"]},
+          {"role": "layer", "requires": ["wind"]},
+          {"role": "shoes", "requires": ["city"]}
+        ]
+      },
+      {
+        "day": 3,
+        "label": "Client dinner",
+        "needs": [
+          {"role": "top", "requires": ["city", "smart"]},
+          {"role": "bottom", "requires": ["smart"]},
+          {"role": "layer", "requires": ["smart"]},
+          {"role": "shoes", "requires": ["smart"]}
+        ]
+      },
+      {
+        "day": 4,
+        "label": "Rainy Mount Takao trail",
+        "needs": [
+          {"role": "top", "requires": ["trail"]},
+          {"role": "bottom", "requires": ["trail"]},
+          {"role": "layer", "requires": ["rain", "wind"]},
+          {"role": "shoes", "requires": ["rain", "trail"]}
+        ]
+      },
+      {
+        "day": 5,
+        "label": "Cold morning market",
+        "needs": [
+          {"role": "top", "requires": ["city", "cold"]},
+          {"role": "bottom", "requires": ["city"]},
+          {"role": "layer", "requires": ["cold"]},
+          {"role": "shoes", "requires": ["city"]}
+        ]
+      },
+      {
+        "day": 6,
+        "label": "Smart evening in Ginza",
+        "needs": [
+          {"role": "top", "requires": ["city", "smart"]},
+          {"role": "bottom", "requires": ["smart"]},
+          {"role": "layer", "requires": ["smart"]},
+          {"role": "shoes", "requires": ["smart"]}
+        ]
+      },
+      {
+        "day": 7,
+        "label": "Cafe and departure",
+        "needs": [
+          {"role": "top", "requires": ["city", "mild"]},
+          {"role": "bottom", "requires": ["city"]},
+          {"role": "shoes", "requires": ["city"]}
+        ]
+      }
+    ]
+  },
+  "wardrobe": [
+    {
+      "id": "merino-navy",
+      "name": "Navy merino tee",
+      "role": "top",
+      "weight_g": 160,
+      "volume_ml": 500,
+      "wears_per_wash": 3,
+      "washable": true,
+      "provides": ["city", "mild", "trail"]
+    },
+    {
+      "id": "oxford-blue",
+      "name": "Blue Oxford shirt",
+      "role": "top",
+      "weight_g": 250,
+      "volume_ml": 800,
+      "wears_per_wash": 2,
+      "washable": true,
+      "provides": ["city", "mild", "smart"]
+    },
+    {
+      "id": "thermal-grey",
+      "name": "Grey thermal top",
+      "role": "top",
+      "weight_g": 210,
+      "volume_ml": 650,
+      "wears_per_wash": 2,
+      "washable": true,
+      "provides": ["city", "cold", "trail"]
+    },
+    {
+      "id": "cotton-white",
+      "name": "White cotton tee",
+      "role": "top",
+      "weight_g": 130,
+      "volume_ml": 600,
+      "wears_per_wash": 1,
+      "washable": true,
+      "provides": ["city", "mild", "trail"]
+    },
+    {
+      "id": "travel-pants",
+      "name": "Travel trousers",
+      "role": "bottom",
+      "weight_g": 420,
+      "volume_ml": 1100,
+      "wears_per_wash": 4,
+      "washable": true,
+      "provides": ["city", "smart"]
+    },
+    {
+      "id": "trail-pants",
+      "name": "Trail trousers",
+      "role": "bottom",
+      "weight_g": 380,
+      "volume_ml": 1000,
+      "wears_per_wash": 3,
+      "washable": true,
+      "provides": ["rain", "trail"]
+    },
+    {
+      "id": "convertible-pants",
+      "name": "Convertible travel trousers",
+      "role": "bottom",
+      "weight_g": 520,
+      "volume_ml": 1500,
+      "wears_per_wash": 4,
+      "washable": true,
+      "provides": ["city", "rain", "smart", "trail"]
+    },
+    {
+      "id": "rain-shell",
+      "name": "Ultralight rain shell",
+      "role": "layer",
+      "weight_g": 280,
+      "volume_ml": 700,
+      "wears_per_wash": 12,
+      "washable": false,
+      "provides": ["rain", "wind"]
+    },
+    {
+      "id": "cardigan",
+      "name": "Merino cardigan",
+      "role": "layer",
+      "weight_g": 400,
+      "volume_ml": 1000,
+      "wears_per_wash": 8,
+      "washable": false,
+      "provides": ["city", "cold", "smart"]
+    },
+    {
+      "id": "softshell",
+      "name": "Packable softshell",
+      "role": "layer",
+      "weight_g": 620,
+      "volume_ml": 1400,
+      "wears_per_wash": 12,
+      "washable": false,
+      "provides": ["cold", "rain", "smart", "wind"]
+    },
+    {
+      "id": "fleece",
+      "name": "Grid fleece",
+      "role": "layer",
+      "weight_g": 330,
+      "volume_ml": 1300,
+      "wears_per_wash": 8,
+      "washable": true,
+      "provides": ["cold", "wind"]
+    },
+    {
+      "id": "sneakers",
+      "name": "City sneakers",
+      "role": "shoes",
+      "weight_g": 650,
+      "volume_ml": 2500,
+      "wears_per_wash": 31,
+      "washable": false,
+      "provides": ["city", "trail"]
+    },
+    {
+      "id": "loafers",
+      "name": "Packable loafers",
+      "role": "shoes",
+      "weight_g": 700,
+      "volume_ml": 2200,
+      "wears_per_wash": 31,
+      "washable": false,
+      "provides": ["city", "smart"]
+    },
+    {
+      "id": "trail-runners",
+      "name": "Water-resistant trail runners",
+      "role": "shoes",
+      "weight_g": 720,
+      "volume_ml": 2600,
+      "wears_per_wash": 31,
+      "washable": false,
+      "provides": ["city", "rain", "trail"]
+    },
+    {
+      "id": "all-day-shoes",
+      "name": "All-day travel shoes",
+      "role": "shoes",
+      "weight_g": 900,
+      "volume_ml": 3000,
+      "wears_per_wash": 31,
+      "washable": false,
+      "provides": ["city", "rain", "smart", "trail"]
+    }
+  ],
+  "fixed_items": [
+    {"id": "backpack", "name": "35 L backpack", "weight_g": 900, "volume_ml": 500},
+    {"id": "laptop", "name": "13-inch laptop", "weight_g": 1250, "volume_ml": 1400},
+    {"id": "charger", "name": "USB-C charger kit", "weight_g": 250, "volume_ml": 400},
+    {"id": "toiletries", "name": "Toiletry kit", "weight_g": 350, "volume_ml": 900},
+    {"id": "passport-kit", "name": "Passport and wallet", "weight_g": 120, "volume_ml": 200},
+    {"id": "bottle", "name": "Empty water bottle", "weight_g": 180, "volume_ml": 600}
+  ]
+}
