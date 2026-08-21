@@ -57,7 +57,9 @@ class ParseTripTests(unittest.TestCase):
         data = trip_data([[need()]], [item("tee")])
         data["trip"]["max_packed_weight_g"] = True
 
-        with self.assertRaisesRegex(InputError, r"max_packed_weight_g: expected integer"):
+        with self.assertRaisesRegex(
+            InputError, r"max_packed_weight_g: expected integer"
+        ):
             parse_trip(data)
 
     def test_rejects_nonconsecutive_days(self) -> None:
@@ -70,4 +72,3 @@ class ParseTripTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

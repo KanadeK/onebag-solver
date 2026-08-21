@@ -119,6 +119,31 @@ class SolveTripTests(unittest.TestCase):
         with self.assertRaises(NoSolutionError):
             solve_trip(trip)
 
+    def test_documented_sixteen_item_thirty_one_day_boundary(self) -> None:
+        trip = parse_trip(
+            trip_data(
+                [[need()] for _ in range(31)],
+                [item(f"tee-{index:02}", wears_per_wash=2) for index in range(16)],
+            )
+        )
+
+        plan = solve_trip(trip)
+
+        self.assertEqual(len(plan.selected_items), 16)
+        self.assertEqual(len(plan.assignments), 31)
+
+    def test_role_capacity_error_is_distinct_from_tag_coverage_error(self) -> None:
+        trip = parse_trip(
+            trip_data(
+                [[need()]],
+                [item("heavy-tee", weight_g=200)],
+                max_weight_g=100,
+            )
+        )
+
+        with self.assertRaisesRegex(NoSolutionError, r"has coverage but exceeds"):
+            solve_trip(trip)
+
 
 if __name__ == "__main__":
     unittest.main()

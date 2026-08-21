@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
 from onebag_solver import __version__
 from onebag_solver.render import render_json, render_markdown
@@ -70,7 +70,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             try:
                 Path(args.output).write_text(output, encoding="utf-8", newline="\n")
             except OSError as error:
-                print(f"invalid output: cannot write {args.output}: {error}", file=sys.stderr)
+                print(
+                    f"invalid output: cannot write {args.output}: {error}",
+                    file=sys.stderr,
+                )
                 return EXIT_INPUT_ERROR
         else:
             sys.stdout.write(output)
@@ -85,4 +88,3 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 def _plural(count: int, singular: str) -> str:
     return singular if count == 1 else f"{singular}s"
-

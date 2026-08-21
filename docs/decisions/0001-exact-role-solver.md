@@ -20,9 +20,12 @@ only their packed weight and volume share global limits.
 For each required role:
 
 1. Enumerate every non-empty subset of that role's candidate items.
-2. Use deterministic, memoized backtracking to find a day-by-day assignment.
-   At each laundry boundary, usage counters for washable items reset.
-3. Keep only candidates that are not dominated on weight, volume, and item
+2. Expand wear capacity into slots. Washable items receive independent slots in
+   each laundry segment; non-washable items receive trip-wide slots.
+3. Connect each daily need to the eligible slots and use deterministic
+   augmenting paths to find a complete bipartite matching. A complete matching
+   is exactly a feasible day-by-day assignment.
+4. Keep only candidates that are not dominated on weight, volume, and item
    count. Equal-metric candidates use sorted item IDs as the tie-breaker.
 
 Combine the per-role Pareto fronts incrementally, discarding combinations that
@@ -48,8 +51,9 @@ All iteration orders are explicit, and output has no time-dependent fields.
 ## Consequences
 
 The result is exact within documented bounds and needs no runtime dependency.
-The exponential subset step requires a hard limit of 16 candidates per role and
-31 trip days. v0.1 rejects larger problems instead of silently switching to an
-approximation. Multi-role garments and partial laundry remain future design
+Capacity matching avoids the pathological state explosion of wear-counter
+backtracking, but subset selection remains exponential. The hard limit is 16
+candidates per role and 31 trip days, with the combined boundary covered by a
+regression test. v0.1 rejects larger problems instead of silently switching to
+an approximation. Multi-role garments and partial laundry remain future design
 questions, not speculative code in this release.
-

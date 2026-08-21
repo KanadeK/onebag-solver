@@ -124,9 +124,7 @@ class Plan:
             "totals": {
                 "packed_weight_g": self.total_weight_g,
                 "packed_volume_ml": self.total_volume_ml,
-                "remaining_weight_g": (
-                    self.max_packed_weight_g - self.total_weight_g
-                ),
+                "remaining_weight_g": (self.max_packed_weight_g - self.total_weight_g),
                 "remaining_volume_ml": (
                     self.max_packed_volume_ml - self.total_volume_ml
                 ),
@@ -153,4 +151,3 @@ class Plan:
                 for day in self.days
             ],
         }
-

@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "trip_name": "Tokyo spring week",
+  "selected_wardrobe": [
+    {
+      "id": "all-day-shoes",
+      "name": "All-day travel shoes",
+      "role": "shoes",
+      "weight_g": 900,
+      "volume_ml": 3000,
+      "wears_per_wash": 31,
+      "washable": false,
+      "provides": [
+        "city",
+        "rain",
+        "smart",
+        "trail"
+      ]
+    },
+    {
+      "id": "convertible-pants",
+      "name": "Convertible travel trousers",
+      "role": "bottom",
+      "weight_g": 520,
+      "volume_ml": 1500,
+      "wears_per_wash": 4,
+      "washable": true,
+      "provides": [
+        "city",
+        "rain",
+        "smart",
+        "trail"
+      ]
+    },
+    {
+      "id": "cotton-white",
+      "name": "White cotton tee",
+      "role": "top",
+      "weight_g": 130,
+      "volume_ml": 600,
+      "wears_per_wash": 1,
+      "washable": true,
+      "provides": [
+        "city",
+        "mild",
+        "trail"
+      ]
+    },
+    {
+      "id": "oxford-blue",
+      "name": "Blue Oxford shirt",
+      "role": "top",
+      "weight_g": 250,
+      "volume_ml": 800,
+      "wears_per_wash": 2,
+      "washable": true,
+      "provides": [
+        "city",
+        "mild",
+        "smart"
+      ]
+    },
+    {
+      "id": "softshell",
+      "name": "Packable softshell",
+      "role": "layer",
+      "weight_g": 620,
+      "volume_ml": 1400,
+      "wears_per_wash": 12,
+      "washable": false,
+      "provides": [
+        "cold",
+        "rain",
+        "smart",
+        "wind"
+      ]
+    },
+    {
+      "id": "thermal-grey",
+      "name": "Grey thermal top",
+      "role": "top",
+      "weight_g": 210,
+      "volume_ml": 650,
+      "wears_per_wash": 2,
+      "washable": true,
+      "provides": [
+        "city",
+        "cold",
+        "trail"
+      ]
+    }
+  ],
+  "fixed_items": [
+    {
+      "id": "backpack",
+      "name": "35 L backpack",
+      "weight_g": 900,
+      "volume_ml": 500
+    },
+    {
+      "id": "bottle",
+      "name": "Empty water bottle",
+      "weight_g": 180,
+      "volume_ml": 600
+    },
+    {
+      "id": "charger",
+      "name": "USB-C charger kit",
+      "weight_g": 250,
+      "volume_ml": 400
+    },
+    {
+      "id": "laptop",
+      "name": "13-inch laptop",
+      "weight_g": 1250,
+      "volume_ml": 1400
+    },
+    {
+      "id": "passport-kit",
+      "name": "Passport and wallet",
+      "weight_g": 120,
+      "volume_ml": 200
+    },
+    {
+      "id": "toiletries",
+      "name": "Toiletry kit",
+      "weight_g": 350,
+      "volume_ml": 900
+    }
+  ],
+  "totals": {
+    "packed_weight_g": 5680,
+    "packed_volume_ml": 11950,
+    "remaining_weight_g": 320,
+    "remaining_volume_ml": 550
+  },
+  "limits": {
+    "max_packed_weight_g": 6000,
+    "max_packed_volume_ml": 12500
+  },
+  "laundry_after_days": [
+    4
+  ],
+  "days": [
+    {
+      "day": 1,
+      "label": "Arrival and neighbourhood walk",
+      "assignments": [
+        {
+          "role": "bottom",
+          "requires": [
+            "city"
+          ],
+          "item_id": "convertible-pants",
+          "item_name": "Convertible travel trousers"
+        },
+        {
+          "role": "shoes",
+          "requires": [
+            "city"
+          ],
+          "item_id": "all-day-shoes",
+          "item_name": "All-day travel shoes"
+        },
+        {
+          "role": "top",
+          "requires": [
+            "city",
+            "mild"
+          ],
+          "item_id": "oxford-blue",
+          "item_name": "Blue Oxford shirt"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "label": "Windy museum day",
+      "assignments": [
+        {
+          "role": "bottom",
+          "requires": [
+            "city"
+          ],
+          "item_id": "convertible-pants",
+          "item_name": "Convertible travel trousers"
+        },
+        {
+          "role": "layer",
+          "requires": [
+            "wind"
+          ],
+          "item_id": "softshell",
+          "item_name": "Packable softshell"
+        },
+        {
+          "role": "shoes",
+          "requires": [
+            "city"
+          ],
+          "item_id": "all-day-shoes",
+          "item_name": "All-day travel shoes"
+        },
+        {
+          "role": "top",
+          "requires": [
+            "city",
+            "mild"
+          ],
+          "item_id": "cotton-white",
+          "item_name": "White cotton tee"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "label": "Client dinner",
+      "assignments": [
+        {
+          "role": "bottom",
+          "requires": [
+            "smart"
+          ],
+          "item_id": "convertible-pants",
+          "item_name": "Convertible travel trousers"
+        },
+        {
+          "role": "layer",
+          "requires": [
+            "smart"
+          ],
+          "item_id": "softshell",
+          "item_name": "Packable softshell"
+        },
+        {
+          "role": "shoes",
+          "requires": [
+            "smart"
+          ],
+          "item_id": "all-day-shoes",
+          "item_name": "All-day travel shoes"
+        },
+        {
+          "role": "top",
+          "requires": [
+            "city",
+            "smart"
+          ],
+          "item_id": "oxford-blue",
+          "item_name": "Blue Oxford shirt"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "label": "Rainy Mount Takao trail",
+      "assignments": [
+        {
+          "role": "bottom",
+          "requires": [
+            "trail"
+          ],
+          "item_id": "convertible-pants",
+          "item_name": "Convertible travel trousers"
+        },
+        {
+          "role": "layer",
+          "requires": [
+            "rain",
+            "wind"
+          ],
+          "item_id": "softshell",
+          "item_name": "Packable softshell"
+        },
+        {
+          "role": "shoes",
+          "requires": [
+            "rain",
+            "trail"
+          ],
+          "item_id": "all-day-shoes",
+          "item_name": "All-day travel shoes"
+        },
+        {
+          "role": "top",
+          "requires": [
+            "trail"
+          ],
+          "item_id": "thermal-grey",
+          "item_name": "Grey thermal top"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "label": "Cold morning market",
+      "assignments": [
+        {
+          "role": "bottom",
+          "requires": [
+            "city"
+          ],
+          "item_id": "convertible-pants",
+          "item_name": "Convertible travel trousers"
+        },
+        {
+          "role": "layer",
+          "requires": [
+            "cold"
+          ],
+          "item_id": "softshell",
+          "item_name": "Packable softshell"
+        },
+        {
+          "role": "shoes",
+          "requires": [
+            "city"
+          ],
+          "item_id": "all-day-shoes",
+          "item_name": "All-day travel shoes"
+        },
+        {
+          "role": "top",
+          "requires": [
+            "city",
+            "cold"
+          ],
+          "item_id": "thermal-grey",
+          "item_name": "Grey thermal top"
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "label": "Smart evening in Ginza",
+      "assignments": [
+        {
+          "role": "bottom",
+          "requires": [
+            "smart"
+          ],
+          "item_id": "convertible-pants",
+          "item_name": "Convertible travel trousers"
+        },
+        {
+          "role": "layer",
+          "requires": [
+            "smart"
+          ],
+          "item_id": "softshell",
+          "item_name": "Packable softshell"
+        },
+        {
+          "role": "shoes",
+          "requires": [
+            "smart"
+          ],
+          "item_id": "all-day-shoes",
+          "item_name": "All-day travel shoes"
+        },
+        {
+          "role": "top",
+          "requires": [
+            "city",
+            "smart"
+          ],
+          "item_id": "oxford-blue",
+          "item_name": "Blue Oxford shirt"
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "label": "Cafe and departure",
+      "assignments": [
+        {
+          "role": "bottom",
+          "requires": [
+            "city"
+          ],
+          "item_id": "convertible-pants",
+          "item_name": "Convertible travel trousers"
+        },
+        {
+          "role": "shoes",
+          "requires": [
+            "city"
+          ],
+          "item_id": "all-day-shoes",
+          "item_name": "All-day travel shoes"
+        },
+        {
+          "role": "top",
+          "requires": [
+            "city",
+            "mild"
+          ],
+          "item_id": "cotton-white",
+          "item_name": "White cotton tee"
+        }
+      ]
+    }
+  ]
+}

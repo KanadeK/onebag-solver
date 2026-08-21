@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "trip": {
+    "name": "Impossible formal dinner",
+    "max_packed_weight_g": 2000,
+    "max_packed_volume_ml": 5000,
+    "laundry_after_days": [],
+    "days": [
+      {
+        "day": 1,
+        "label": "Formal dinner",
+        "needs": [
+          {"role": "top", "requires": ["formal"]}
+        ]
+      }
+    ]
+  },
+  "wardrobe": [
+    {
+      "id": "casual-tee",
+      "name": "Casual tee",
+      "role": "top",
+      "weight_g": 150,
+      "volume_ml": 500,
+      "wears_per_wash": 2,
+      "washable": true,
+      "provides": ["casual"]
+    }
+  ],
+  "fixed_items": []
+}

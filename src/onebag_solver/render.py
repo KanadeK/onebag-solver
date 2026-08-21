@@ -52,7 +52,8 @@ def render_markdown(plan: Plan) -> str:
     lines.extend(["", "## Laundry", ""])
     if plan.laundry_after_days:
         lines.extend(
-            f"- Laundry after day {day}; washable-item counters reset before day {day + 1}."
+            f"- Laundry after day {day}; washable-item counters reset "
+            f"before day {day + 1}."
             for day in plan.laundry_after_days
         )
     else:
@@ -66,9 +67,7 @@ def render_markdown(plan: Plan) -> str:
     for day in plan.days:
         lines.extend([f"### Day {day.number}: {_inline(day.label)}", ""])
         for assignment in assignments_by_day[day.number]:
-            requirements = ", ".join(
-                f"`{tag}`" for tag in sorted(assignment.requires)
-            )
+            requirements = ", ".join(f"`{tag}`" for tag in sorted(assignment.requires))
             if not requirements:
                 requirements = "no tags"
             lines.append(
@@ -86,4 +85,3 @@ def _cell(value: str) -> str:
 
 def _inline(value: str) -> str:
     return value.replace("\r", " ").replace("\n", " ")
-

@@ -64,4 +64,3 @@ def fixed_item(
         "weight_g": weight_g,
         "volume_ml": volume_ml,
     }
-

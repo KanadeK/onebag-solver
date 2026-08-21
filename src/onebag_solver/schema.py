@@ -74,7 +74,9 @@ def parse_trip(data: Any) -> TripInput:
     fixed_items = _parse_fixed_items(root["fixed_items"])
 
     all_ids = [item.id for item in wardrobe] + [item.id for item in fixed_items]
-    duplicate_ids = sorted(item_id for item_id in set(all_ids) if all_ids.count(item_id) > 1)
+    duplicate_ids = sorted(
+        item_id for item_id in set(all_ids) if all_ids.count(item_id) > 1
+    )
     if duplicate_ids:
         raise InputError(f"$: duplicate item id '{duplicate_ids[0]}'")
 
@@ -173,9 +175,7 @@ def _parse_wardrobe(value: Any) -> tuple[WardrobeItem, ...]:
                 id=_item_id(item_data["id"], f"{path}.id"),
                 name=_text(item_data["name"], f"{path}.name"),
                 role=_token(item_data["role"], f"{path}.role"),
-                weight_g=_integer(
-                    item_data["weight_g"], f"{path}.weight_g", minimum=1
-                ),
+                weight_g=_integer(item_data["weight_g"], f"{path}.weight_g", minimum=1),
                 volume_ml=_integer(
                     item_data["volume_ml"], f"{path}.volume_ml", minimum=1
                 ),
@@ -202,9 +202,7 @@ def _parse_fixed_items(value: Any) -> tuple[FixedItem, ...]:
             FixedItem(
                 id=_item_id(item_data["id"], f"{path}.id"),
                 name=_text(item_data["name"], f"{path}.name"),
-                weight_g=_integer(
-                    item_data["weight_g"], f"{path}.weight_g", minimum=1
-                ),
+                weight_g=_integer(item_data["weight_g"], f"{path}.weight_g", minimum=1),
                 volume_ml=_integer(
                     item_data["volume_ml"], f"{path}.volume_ml", minimum=1
                 ),
@@ -273,4 +271,3 @@ def _boolean(value: Any, path: str) -> bool:
     if type(value) is not bool:
         raise InputError(f"{path}: expected boolean")
     return value
-

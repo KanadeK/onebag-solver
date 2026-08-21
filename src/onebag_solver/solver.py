@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from functools import lru_cache
 from itertools import combinations
 
 from onebag_solver.model import Assignment, Plan, TripInput, WardrobeItem
@@ -35,15 +34,17 @@ def solve_trip(trip: TripInput) -> Plan:
     if weight_budget < 0 or volume_budget < 0:
         raise NoSolutionError("fixed items exceed the trip's capacity limits")
 
-    required_roles = sorted(
-        {need.role for day in trip.days for need in day.needs}
-    )
+    required_roles = sorted({need.role for day in trip.days for need in day.needs})
     fronts: list[list[_Candidate]] = []
     for role in required_roles:
         role_items = tuple(item for item in trip.wardrobe if item.role == role)
+        if _schedule_role(trip, role, role_items) is None:
+            raise NoSolutionError(f"role '{role}' cannot cover every required day")
         front = _role_front(trip, role, role_items, weight_budget, volume_budget)
         if not front:
-            raise NoSolutionError(f"role '{role}' cannot cover every required day")
+            raise NoSolutionError(
+                f"role '{role}' has coverage but exceeds the remaining capacity"
+            )
         fronts.append(front)
 
     combined = [_Candidate((), (), 0, 0)]
@@ -56,7 +57,9 @@ def solve_trip(trip: TripInput) -> Plan:
                 if weight > weight_budget or volume > volume_budget:
                     continue
                 candidate = _Candidate(
-                    items=tuple(sorted(partial.items + role_candidate.items, key=lambda x: x.id)),
+                    items=tuple(
+                        sorted(partial.items + role_candidate.items, key=lambda x: x.id)
+                    ),
                     assignments=tuple(
                         sorted(
                             partial.assignments + role_candidate.assignments,
@@ -102,6 +105,14 @@ def _role_front(
             volume = sum(item.volume_ml for item in subset)
             if weight > weight_budget or volume > volume_budget:
                 continue
+            potential = _Candidate(
+                items=subset,
+                assignments=(),
+                weight_g=weight,
+                volume_ml=volume,
+            )
+            if any(_dominates(existing, potential) for existing in front):
+                continue
             assignments = _schedule_role(trip, role, subset)
             if assignments is None:
                 continue
@@ -123,53 +134,90 @@ def _schedule_role(
     items: tuple[WardrobeItem, ...],
 ) -> tuple[Assignment, ...] | None:
     item_order = tuple(sorted(items, key=lambda item: item.id))
-    need_by_day = {
-        day.number: need
-        for day in trip.days
-        for need in day.needs
-        if need.role == role
-    }
+    role_needs = tuple(
+        (day, need) for day in trip.days for need in day.needs if need.role == role
+    )
+    if not role_needs:
+        return ()
+
     laundry_days = frozenset(trip.laundry_after_days)
+    segment_by_day: dict[int, int] = {}
+    segment = 0
+    for day in trip.days:
+        segment_by_day[day.number] = segment
+        if day.number in laundry_days:
+            segment += 1
 
-    @lru_cache(maxsize=None)
-    def visit(
-        day_index: int, usage_before_reset: tuple[int, ...]
-    ) -> tuple[Assignment, ...] | None:
-        if day_index == len(trip.days):
-            return ()
+    needs_per_segment: dict[int, int] = {}
+    for day, _ in role_needs:
+        day_segment = segment_by_day[day.number]
+        needs_per_segment[day_segment] = needs_per_segment.get(day_segment, 0) + 1
 
-        day = trip.days[day_index]
-        usage = list(usage_before_reset)
-        if day_index > 0 and trip.days[day_index - 1].number in laundry_days:
-            usage = [
-                0 if item.washable else count
-                for item, count in zip(item_order, usage, strict=True)
-            ]
-
-        need = need_by_day.get(day.number)
-        if need is None:
-            return visit(day_index + 1, tuple(usage))
-
-        for item_index, item in enumerate(item_order):
-            if not need.requires.issubset(item.provides):
-                continue
-            if usage[item_index] >= item.wears_per_wash:
-                continue
-            next_usage = usage.copy()
-            next_usage[item_index] += 1
-            remainder = visit(day_index + 1, tuple(next_usage))
-            if remainder is not None:
-                assignment = Assignment(
-                    day=day.number,
-                    day_label=day.label,
-                    role=role,
-                    requires=need.requires,
-                    item_id=item.id,
+    slots: list[tuple[int, int]] = []
+    for item_index, item in enumerate(item_order):
+        if item.washable:
+            for item_segment, need_count in sorted(needs_per_segment.items()):
+                slots.extend(
+                    (item_index, item_segment)
+                    for _ in range(min(item.wears_per_wash, need_count))
                 )
-                return (assignment,) + remainder
+        else:
+            slots.extend(
+                (item_index, -1)
+                for _ in range(min(item.wears_per_wash, len(role_needs)))
+            )
+    if len(slots) < len(role_needs):
         return None
 
-    return visit(0, (0,) * len(item_order))
+    eligible_slots: list[tuple[int, ...]] = []
+    for day, need in role_needs:
+        day_segment = segment_by_day[day.number]
+        eligible = tuple(
+            slot_index
+            for slot_index, (item_index, item_segment) in enumerate(slots)
+            if (item_segment == -1 or item_segment == day_segment)
+            and need.requires.issubset(item_order[item_index].provides)
+        )
+        if not eligible:
+            return None
+        eligible_slots.append(eligible)
+
+    matched_need_by_slot: list[int | None] = [None] * len(slots)
+
+    def augment(need_index: int, visited_slots: set[int]) -> bool:
+        for slot_index in eligible_slots[need_index]:
+            if slot_index in visited_slots:
+                continue
+            visited_slots.add(slot_index)
+            previous_need = matched_need_by_slot[slot_index]
+            if previous_need is None or augment(previous_need, visited_slots):
+                matched_need_by_slot[slot_index] = need_index
+                return True
+        return False
+
+    need_order = sorted(
+        range(len(role_needs)),
+        key=lambda index: (len(eligible_slots[index]), role_needs[index][0].number),
+    )
+    for need_index in need_order:
+        if not augment(need_index, set()):
+            return None
+
+    item_by_need: list[int | None] = [None] * len(role_needs)
+    for slot_index, need_index in enumerate(matched_need_by_slot):
+        if need_index is not None:
+            item_by_need[need_index] = slots[slot_index][0]
+
+    return tuple(
+        Assignment(
+            day=day.number,
+            day_label=day.label,
+            role=role,
+            requires=need.requires,
+            item_id=item_order[item_by_need[index]].id,
+        )
+        for index, (day, need) in enumerate(role_needs)
+    )
 
 
 def _insert_nondominated(front: list[_Candidate], candidate: _Candidate) -> None:

@@ -37,9 +37,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(output["days"][0]["assignments"][0]["item_id"], "tee")
 
     def test_solve_writes_human_markdown(self) -> None:
-        result = self.run_cli_with_data(
-            "solve", trip_data([[need()]], [item("tee")])
-        )
+        result = self.run_cli_with_data("solve", trip_data([[need()]], [item("tee")]))
 
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("# OneBag plan: Test trip", result.stdout)
@@ -121,4 +119,3 @@ class CliTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
