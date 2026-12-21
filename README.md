@@ -1,7 +1,7 @@
 # OneBag Solver
 
 [![CI](https://github.com/KanadeK/onebag-solver/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/onebag-solver/actions/workflows/ci.yml)
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 **Your wardrobe in. The lightest feasible trip plan out.**
 
@@ -207,4 +207,4 @@ star count.
 
 Start with [CONTRIBUTING.md](CONTRIBUTING.md). Report sensitive vulnerabilities
 through [GitHub private vulnerability reporting](SECURITY.md). OneBag Solver is
-available under the [MIT License](LICENSE).
+available under the [MITNC-1.0](LICENSE).

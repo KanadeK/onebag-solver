@@ -85,4 +85,4 @@ python scripts/release_check.py
 从失败的门禁继续运行。产品范围、调研证据和成功标准分别见
 [产品规格](docs/PRODUCT_SPEC.md)与[机会调研](docs/RESEARCH.md)。
 
-项目采用 [MIT License](LICENSE)，贡献方式见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+项目采用 [MITNC-1.0](LICENSE)，贡献方式见 [CONTRIBUTING.md](CONTRIBUTING.md)。
